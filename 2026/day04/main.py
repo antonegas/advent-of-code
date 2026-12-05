@@ -1,7 +1,7 @@
 def find_required_instructions(barcode: str) -> int:
     for length in range(1, len(barcode) + 1):
         instructions = list(barcode)[:length]
-        found = True
+        found: bool = True
 
         for program_counter, color in enumerate(barcode[length:], length):
             if color == "?":

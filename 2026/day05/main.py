@@ -47,37 +47,12 @@ def press_button(screen: str, button: str) -> str:
         screen = "0"
     return screen
 
-def f_part1(ops):
-    s = set()
-    
-    for op, op1, op2 in product(ops, ops, ops):
-# for op1 in ops:
-    # for op2 in ops:
-        l = "0"
-        l = press_button(l, op)
-        if l == "":
-            l = "0"
-        s.add(int(l))
-        l = press_button(l, op1)
-        if l == "":
-            l = "0"
-        s.add(int(l))
-        l = press_button(l, op2)
-        if l == "":
-            l = "0"
-        s.add(int(l))
-
-    return sum(s)
-
 if __name__ == "__main__":
     import os
     __location__ = os.path.realpath(
     os.path.join(os.getcwd(), os.path.dirname(__file__)))
-    data = open(os.path.join(__location__, "input.txt"), "r").read()
+    buttons = list(open(os.path.join(__location__, "input.txt"), "r").read().split())
 
-    part1 = 0
-
-    buttons = list(data.split())
     distinct = {0}
 
     for button1, button2, button3 in product(buttons, buttons, buttons):

@@ -9,7 +9,7 @@ if __name__ == "__main__":
     data = open(os.path.join(__location__, "input.txt"), "r").read()
     numbers = [int(x) for x in data.splitlines()]
 
-    number_count = Counter()
+    number_count: Counter[int] = Counter()
 
     for number in numbers:
         number_count[number] += 1

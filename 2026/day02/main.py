@@ -5,7 +5,7 @@ if __name__ == "__main__":
     program = open(os.path.join(__location__, "input.txt"), "r").read()
 
     part1 = 0
-    part2 = len(program) * 6 - 5
+    part2 = len(program) * 6 - max(["rvbgyo".index(color) for color in set("rvbgyo") & set(program)])
 
     lookup = {
         "r": "oygbvr",

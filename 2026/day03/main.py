@@ -7,7 +7,7 @@ if __name__ == "__main__":
     part1 = 0
     part2 = 0
 
-    trees = list()
+    trees: list[tuple[int, int]] = list()
 
     for x in range(len(tree_map[0])):
         for y in range(len(tree_map)):
